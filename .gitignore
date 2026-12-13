@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+.ipynb_checkpoints/
+.idea/
+.DS_Store
+*.jsonl
+*.pt
+*.safetensors
+results_main_*/

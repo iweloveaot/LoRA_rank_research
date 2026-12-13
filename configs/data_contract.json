@@ -1,0 +1,105 @@
+{
+  "status": "prepared_candidate_v1_requires_team_protocol_alignment",
+  "dataset_id": "fancyzhx/ag_news",
+  "dataset_revision": "eb185aade064a813bc0b7f42de02595523103ca4",
+  "model_id": "HuggingFaceTB/SmolLM2-135M",
+  "tokenizer_revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+  "split_seed": 20261123,
+  "sizes": {
+    "train": 8000,
+    "validation": 1000,
+    "test": 1000
+  },
+  "labels": [
+    "world",
+    "sports",
+    "business",
+    "technology"
+  ],
+  "source_class_names": [
+    "World",
+    "Sports",
+    "Business",
+    "Sci/Tech"
+  ],
+  "primary_metric": "accuracy",
+  "secondary_metric": "macro_f1",
+  "max_length": 256,
+  "max_new_tokens": 8,
+  "eos_token_id": 0,
+  "pad_token_id": 0,
+  "add_bos": false,
+  "add_special_tokens": false,
+  "include_eos_in_loss": true,
+  "prompt_prefix": "Classify the news article into exactly one category: world, sports, business, technology.\nReturn only the category name, without explanation.\nNews: ",
+  "prompt_suffix": "\nCategory:\n",
+  "prefix_tokens": 32,
+  "suffix_tokens": 4,
+  "text_token_budget": 212,
+  "reserved_tokens": 8,
+  "label_token_ids": {
+    "world": [
+      6693,
+      0
+    ],
+    "sports": [
+      99,
+      6670,
+      0
+    ],
+    "business": [
+      24406,
+      0
+    ],
+    "technology": [
+      34557,
+      0
+    ]
+  },
+  "composition": "encode(prefix) + encode(text)[:budget] + encode(suffix) + encode(label) + EOS",
+  "training_padding": "right; labels=-100 on padding",
+  "generation_padding": "left",
+  "generation": {
+    "do_sample": false,
+    "num_beams": 1,
+    "max_new_tokens": 8,
+    "eos_token_id": 0,
+    "pad_token_id": 0
+  },
+  "label_extraction": "strip + casefold + exact whole-string match; otherwise invalid",
+  "split_policy": "validation and train from official train; held-out subset from official test; balanced per class",
+  "deduplication": "global normalized word key; discard conflicting groups; preserve test over train",
+  "unselected_clean_rows": 117244,
+  "packages": {
+    "python": "3.9.6",
+    "pyarrow": "21.0.0",
+    "tokenizers": "0.22.2"
+  },
+  "dataset_version": "agnews-clean-v1-a5b30a76c7ce28b5",
+  "files": {
+    "test.jsonl": {
+      "bytes": 522484,
+      "sha256": "0cdb97cd348ea21e94cc7b50f6fcc673f55f4671e3aa9513bc03ff38dff9fd29"
+    },
+    "test_tokenized.jsonl": {
+      "bytes": 1637695,
+      "sha256": "d6b1c97a775d933c3046d6bf74c4a2620d85c9f6ab8e47ea6df36c42e57f2790"
+    },
+    "train.jsonl": {
+      "bytes": 4223847,
+      "sha256": "772985049df65c7c401795c4f11e701b004b773d91af0a32a358998ea2f0c1e3"
+    },
+    "train_tokenized.jsonl": {
+      "bytes": 13185060,
+      "sha256": "8cfe0f3d96f816035f800ced991bd3a7aecdb135afde35eee7aca03de61d2fcb"
+    },
+    "validation.jsonl": {
+      "bytes": 529026,
+      "sha256": "dc808ce87f797ad0ad9660faa390f9e6de172eab77d2b5904c4814828d43d723"
+    },
+    "validation_tokenized.jsonl": {
+      "bytes": 1657058,
+      "sha256": "615236f17d12b382803c1477d7d666d6eca1c876c7c23023ff29db4e615f1ae5"
+    }
+  }
+}
