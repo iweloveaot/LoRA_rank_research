@@ -1,0 +1,10 @@
+# CPU integration tests used these versions on Python 3.12.
+# On Colab install once, restart runtime, and freeze identical versions for the team.
+torch==2.15.0
+transformers==5.25.1
+peft==0.22.0
+accelerate==1.16.0
+numpy==2.5.5
+tokenizers==0.23.3
+safetensors==0.8.0
+huggingface_hub==2.5.0

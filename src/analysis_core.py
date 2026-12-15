@@ -14,6 +14,7 @@ METRICS = ('validation_loss', 'test_accuracy', 'test_macro_f1', 'test_invalid_ra
            'trainable_params', 'trainable_fraction', 'training_seconds', 'peak_vram_mib')
 IDENTITY = ('protocol_id', 'code_version', 'base_revision', 'dataset_version',
             'library_versions', 'alpha', 'learning_rate', 'optimizer_steps')
+CONTROL_PROTOCOL = 'agnews-smollm2-control-scale2-v1'
 COMPLETE = {'завершён', 'завершен', 'completed', 'complete', 'finished'}
 
 def number(value):
@@ -171,7 +172,20 @@ def audit(rows, seeds, primary_metric, protocol_id):
                     reasons = skipped[seed, rank]
                     message += '. ' + ('; '.join(reasons) if reasons else 'В прочитанном CSV нет строки для этой пары')
                 issues.append(message)
-    for k in IDENTITY + ('test_n', 'answer_tokens', '_labels', '_generation', '_base_model', '_test_ids'):
+    identity = IDENTITY
+    if protocol_id == CONTROL_PROTOCOL:
+        identity = tuple(key for key in identity if key != 'alpha')
+        for row in eligible:
+            rank = row['rank']
+            try:
+                valid = (row.get('scaling_mode') == 'fixed_scale'
+                         and number(row.get('lora_scale')) == 2
+                         and number(row.get('alpha')) == 2 * rank)
+            except ValueError:
+                valid = False
+            if not valid:
+                issues.append(f"{row['run_id']}: ожидаются fixed_scale, lora_scale=2 и alpha=2*rank")
+    for k in identity + ('test_n', 'answer_tokens', '_labels', '_generation', '_base_model', '_test_ids'):
         values = {str(r[k]) for r in eligible if r.get(k) not in ('', None)}
         if len(values) > 1:
             issues.append(f'Между запусками различается {k}: {sorted(values)}')

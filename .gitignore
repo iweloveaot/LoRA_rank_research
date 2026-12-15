@@ -8,3 +8,5 @@ __pycache__/
 *.pt
 *.safetensors
 results_main_*/
+
+results_control_scale2_42_46_v1/
